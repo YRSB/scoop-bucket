@@ -1,0 +1,53 @@
+{
+    "version": "4.3.1",
+    "description": "SVT-AV1 fork with tuned defaults, automatic film-grain analysis, scene-change detection and FFMS2 input support",
+    "homepage": "https://github.com/nekotrix/SVT-AV1-Essential",
+    "license": "BSD-3-Clause-Clear",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nekotrix/SVT-AV1-Essential/releases/download/v4.3.1-Essential/SVT-AV1-4.3.1-Essential-Windows_Generic.zip",
+            "hash": "163e4936d4c2c2c9d19db9b87e0be826ffa10888bb534372c2c06bd66d95cfdd"
+        }
+    },
+    "pre_install": [
+        "$appsRoot = Split-Path (Split-Path $dir -Parent) -Parent",
+        "$other = Join-Path $appsRoot 'svt-av1-essential-optimized'",
+        "if (Test-Path -LiteralPath $other) {",
+        "    $appDir = Split-Path $dir -Parent",
+        "    Remove-Item -LiteralPath $dir -Recurse -Force",
+        "    if (-not (Get-ChildItem -LiteralPath $appDir -Force)) { Remove-Item -LiteralPath $appDir -Force }",
+        "    throw 'svt-av1-essential-optimized is already installed. Uninstall it before installing svt-av1-essential.'",
+        "}"
+    ],
+    "bin": [
+        [
+            "SvtAv1EncApp.exe",
+            "SvtAv1EncApp"
+        ],
+        [
+            "SvtFgEssential.exe",
+            "SvtFgEssential"
+        ],
+        [
+            "SvtScdEssential.exe",
+            "SvtScdEssential"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/nekotrix/SVT-AV1-Essential/releases/latest",
+        "regex": "v(?<version>[\\d.]+)-Essential"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nekotrix/SVT-AV1-Essential/releases/download/v$version-Essential/SVT-AV1-$version-Essential-Windows_Generic.zip",
+                "hash": "sha256:163e4936d4c2c2c9d19db9b87e0be826ffa10888bb534372c2c06bd66d95cfdd"
+            }
+        }
+    },
+    "notes": [
+        "Ships three command-line tools: SvtAv1EncApp (encoder), SvtFgEssential (film-grain analysis/synthesis) and SvtScdEssential (scene-change detection).",
+        "Tracks the Generic x86-64 Windows build. Mutually exclusive with svt-av1-essential-optimized: uninstall one before installing the other. Both use the same three shim names.",
+        "Releases before v4.3.1 use a different asset layout; this manifest follows the zip-based releases starting with v4.3.1."
+    ]
+}
