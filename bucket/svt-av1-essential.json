@@ -1,12 +1,12 @@
 {
-    "version": "4.3.1",
+    "version": "4.3.1-fgs_hotfix",
     "description": "SVT-AV1 fork with tuned defaults, automatic film-grain analysis, scene-change detection and FFMS2 input support",
     "homepage": "https://github.com/nekotrix/SVT-AV1-Essential",
     "license": "BSD-3-Clause-Clear",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nekotrix/SVT-AV1-Essential/releases/download/v4.3.1-Essential/SVT-AV1-4.3.1-Essential-Windows_Generic.zip",
-            "hash": "163e4936d4c2c2c9d19db9b87e0be826ffa10888bb534372c2c06bd66d95cfdd"
+            "url": "https://github.com/nekotrix/SVT-AV1-Essential/releases/download/v4.3.1-fgs_hotfix-Essential/SVT-AV1-4.3.1-fgs_hotfix-Essential-Windows_Generic.zip",
+            "hash": "f4f381e0919ad2254881fb0f0536d2d579c753334baa761024919ceaf1609e40"
         }
     },
     "pre_install": [
@@ -35,13 +35,13 @@
     ],
     "checkver": {
         "url": "https://github.com/nekotrix/SVT-AV1-Essential/releases/latest",
-        "regex": "v(?<version>[\\d.]+)-Essential"
+        "regex": "releases/tag/v(?<version>[^\"<>]+?)-Essential(?=[\"<])"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
                 "url": "https://github.com/nekotrix/SVT-AV1-Essential/releases/download/v$version-Essential/SVT-AV1-$version-Essential-Windows_Generic.zip",
-                "hash": "sha256:163e4936d4c2c2c9d19db9b87e0be826ffa10888bb534372c2c06bd66d95cfdd"
+                "hash": "sha256:f4f381e0919ad2254881fb0f0536d2d579c753334baa761024919ceaf1609e40"
             }
         }
     },
