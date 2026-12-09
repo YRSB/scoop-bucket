@@ -1,0 +1,49 @@
+{
+    "version": "0.8.0",
+    "description": "Modern Windows task manager built with Rust and GPUI Kit: live process, performance, history, port and service views with fluid charts",
+    "homepage": "https://github.com/Ray-lea/Argus",
+    "license": "AGPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_x64.exe",
+            "hash": "cb58ed8061b9457cd30c8088fac00eba2efef4f2d23942c8344169c26aae993b"
+        },
+        "arm64": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_arm64.exe",
+            "hash": "ab54b6219121f622f497afd58c12f42b5ad332bf41c4c1c3f46a0137874918cc"
+        }
+    },
+    "bin": "argus.exe",
+    "shortcuts": [
+        [
+            "argus.exe",
+            "Argus"
+        ]
+    ],
+    "installer": {
+        "script": [
+            "$source = Get-ChildItem -LiteralPath $dir -Filter 'Argus_*.exe' -File | Select-Object -First 1",
+            "if (-not $source) { throw 'Argus portable executable not found.' }",
+            "Move-Item -LiteralPath $source.FullName -Destination \"$dir\\argus.exe\" -Force"
+        ]
+    },
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64.exe",
+                "hash": "sha256:cb58ed8061b9457cd30c8088fac00eba2efef4f2d23942c8344169c26aae993b"
+            },
+            "arm64": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_arm64.exe",
+                "hash": "sha256:ab54b6219121f622f497afd58c12f42b5ad332bf41c4c1c3f46a0137874918cc"
+            }
+        }
+    },
+    "notes": [
+        "Tracks the portable single-file build, renamed to argus.exe for a stable shim; the NSIS installer build is not used.",
+        "Settings are in %APPDATA%\\dev.argus.taskmanager and history/logs in %LOCALAPPDATA%\\dev.argus.taskmanager, shared with the installed edition, so scoop update keeps them.",
+        "Requires Windows 10 22H2 (19045) or newer and a DirectX 11 capable GPU.",
+        "The portable build's built-in updater only opens a browser; use 'scoop update argus' instead."
+    ]
+}

@@ -24,6 +24,7 @@ manifest 由工作流自动更新；没有 `scoop bucket update` 的 Scoop 版�
 | [garbro](https://github.com/crskycode/GARbro) | 视觉小说资源浏览器：打开、解包游戏用的各种压缩包格式 | 运行 `GARbro.GUI.exe`，需 .NET Framework 4.7.2 及以上（Win10/11 自带）；本 bucket 跟 crskycode 的 Mod 版，上游 [morkt/GARbro](https://github.com/morkt/GARbro) |
 | [lunatranslator](https://github.com/HIllya51/LunaTranslator) | 视觉小说翻译器：HOOK 取文、OCR、语音合成，接入多种翻译引擎 | 仅 x64（Win10/11）；设置与翻译记录存在 `~/scoop/persist/lunatranslator`，升级不丢。extras 同名 manifest 停在 10.17.1.11，要用本 bucket 的 12.x 需写全 `scoop install scoop-bucket/lunatranslator` |
 | [galtransl](https://github.com/GalTransl/GalTransl) | 接 GPT/Claude/DeepSeek/Sakura 等大模型 API 的 Galgame 提取翻译工具，图形界面，无需 Python | 字典与翻译指南在 `~/scoop/persist/galtransl`，会话与设置在 `~/.galtransl`，升级不丢；用 `scoop update` 升级，不要用内置升级 |
+| [argus](https://github.com/Ray-lea/Argus) | Rust + GPUI Kit 写的现代 Windows 任务管理器：进程/性能/历史回溯、文件占用、端口与服务、托盘监控 | 用免安装版（shim：`argus`）；设置与历史在 `%APPDATA%/dev.argus.taskmanager` 和 `%LOCALAPPDATA%/dev.argus.taskmanager`，升级不丢；需 Win10 22H2 及以上、DirectX 11 |
 
 ## 维护
 
