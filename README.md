@@ -25,6 +25,7 @@ manifest 由工作流自动更新；没有 `scoop bucket update` 的 Scoop 版�
 | [lunatranslator](https://github.com/HIllya51/LunaTranslator) | 视觉小说翻译器：HOOK 取文、OCR、语音合成，接入多种翻译引擎 | 仅 x64（Win10/11）；设置与翻译记录存在 `~/scoop/persist/lunatranslator`，升级不丢。extras 同名 manifest 停在 10.17.1.11，要用本 bucket 的 12.x 需写全 `scoop install scoop-bucket/lunatranslator` |
 | [galtransl](https://github.com/GalTransl/GalTransl) | 接 GPT/Claude/DeepSeek/Sakura 等大模型 API 的 Galgame 提取翻译工具，图形界面，无需 Python | 字典与翻译指南在 `~/scoop/persist/galtransl`，会话与设置在 `~/.galtransl`，升级不丢；用 `scoop update` 升级，不要用内置升级 |
 | [argus](https://github.com/Ray-lea/Argus) | Rust + GPUI Kit 写的现代 Windows 任务管理器：进程/性能/历史回溯、文件占用、端口与服务、托盘监控 | 用免安装版（shim：`argus`）；设置与历史在 `%APPDATA%/dev.argus.taskmanager` 和 `%LOCALAPPDATA%/dev.argus.taskmanager`，升级不丢；需 Win10 22H2 及以上、DirectX 11 |
+| [fluentcleaner](https://github.com/builtbybel/FluentCleaner) | 透明无广告的 CCleaner 替代品，WinUI 3 现代版：Winapp2 规则、自定义清理、调整项与可移植数据库 | 只收 Modern ZIP（shim：`fluentcleaner`），不收 Classic；需 Win10 1809+ 和 Windows App SDK 2.0.1 x64 运行时；设置与规则在 `~/scoop/persist/fluentcleaner`，升级不丢 |
 
 ## 维护
 
