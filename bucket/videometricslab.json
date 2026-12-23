@@ -1,10 +1,10 @@
 {
-    "version": "3.2",
+    "version": "3.3",
     "description": "Measure and compare video encode quality with VMAF, VMAF NEG, PSNR, SSIM, XPSNR, SSIMULACRA2, Butteraugli and ColorVideo VDP, GPU-accelerated where available",
     "homepage": "https://github.com/4KVCD/VideoMetricsLab",
     "license": "MIT",
-    "url": "https://github.com/4KVCD/VideoMetricsLab/releases/download/v3.2/VideoMetricsLab-windows.zip",
-    "hash": "1bbb1efbee6b52f76e61ed2f1413357243f681918dec461bb37f03c4b3116f08",
+    "url": "https://github.com/4KVCD/VideoMetricsLab/releases/download/v3.3/VideoMetricsLab-windows.zip",
+    "hash": "61be78d2f90eb113c5763fde0f53313cb195f501e0bbfb7ba17e03af6dbf173a",
     "bin": "VideoMetricsLab.exe",
     "installer": {
         "script": [
